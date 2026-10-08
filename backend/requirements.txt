@@ -1,0 +1,58 @@
+# ===========================================================================
+# BusPay Backend — Python Dependencies
+# Sprint 1 — Backend Foundation
+# ===========================================================================
+#
+# Version constraints are pinned to stable, mutually-compatible versions.
+# All packages are selected for async-first operation with FastAPI.
+# ===========================================================================
+
+# ---------------------------------------------------------------------------
+# Web framework
+# ---------------------------------------------------------------------------
+fastapi==0.115.5
+uvicorn[standard]==0.32.1          # ASGI server; [standard] includes uvloop + httptools
+
+# ---------------------------------------------------------------------------
+# Configuration
+# ---------------------------------------------------------------------------
+pydantic==2.10.2
+pydantic-settings==2.6.1           # BaseSettings for env-var-driven config
+email-validator>=2.2.0
+
+# ---------------------------------------------------------------------------
+# Security & Authentication
+# ---------------------------------------------------------------------------
+argon2-cffi>=23.1.0
+pyjwt[crypto]>=2.9.0
+
+# ---------------------------------------------------------------------------
+# Database — SQLAlchemy 2.x async stack
+# ---------------------------------------------------------------------------
+sqlalchemy==2.0.36
+asyncpg==0.30.0                    # Async PostgreSQL driver for runtime
+psycopg2-binary==2.9.10            # Sync driver used exclusively by Alembic migrations
+alembic==1.14.0
+
+# ---------------------------------------------------------------------------
+# Redis
+# ---------------------------------------------------------------------------
+redis[hiredis]==5.2.0              # redis.asyncio with hiredis C parser for performance
+
+# ---------------------------------------------------------------------------
+# Testing
+# ---------------------------------------------------------------------------
+pytest==8.3.4
+pytest-asyncio==0.24.0
+anyio[trio]==4.7.0                 # Async test runner backend
+httpx==0.27.2                      # Async HTTP client for TestClient
+aiosqlite>=0.20.0                  # In-memory async SQLite engine for automated tests
+
+
+# ---------------------------------------------------------------------------
+# Development / code quality (not installed in production Docker image)
+# ---------------------------------------------------------------------------
+# These are declared here for completeness; a separate dev requirements file
+# or optional extras group could split them out.
+# pytest-cov for coverage reporting is intentionally omitted from Sprint 1
+# to keep the dependency surface minimal.
