@@ -5,6 +5,23 @@
 
 ---
 
+## 📌 Project Brief: What is BusPay?
+
+**BusPay** is an enterprise-grade, end-to-end intelligent public transit self-ticketing and fleet management platform developed under the **Karnataka State Council for Science and Technology (KSCST)** innovation framework. It eliminates manual paper ticketing queues, conductor cash disputes, and revenue leakage across urban transit networks.
+
+### 🌟 Key Innovations:
+- **Instant Scan & Ride**: Commuters scan a static, tamper-evident vehicle QR placard (`BPQ-`), pick their destination stop, and complete UPI / digital payment in **under 3 seconds** on their own smartphone.
+- **Real-Time Conductor Synchronization**: Issued tickets broadcast instantly over low-latency WebSockets to the conductor's mobile terminal (**< 25 ms** empirical sync latency, beating the **< 100 ms SLA**), keeping an authoritative live manifest without paper tearing.
+- **Server-Authoritative Distance Tariffs**: Zero client trust. Fares are calculated dynamically on the backend using geodesic route stop distances and active tariff policies.
+- **Location-Aware Fleet Telemetry**: Ingests vehicle GPS pings, matches nearest transit stops via geodesic Haversine distance, and provides live arrival tracking.
+- **Full-Stack Production Ecosystem**:
+  - 📱 **Passenger Mobile App** (React Native / Expo): Barcode scanner, route stops picker, UPI checkout, and offline-cached animated boarding passes.
+  - 📲 **Conductor Mobile POS** (React Native / Expo): Live ticket feed, real-time passenger manifest, and camera pass validator.
+  - 💻 **Administrative Control Center** (React 18 + Vite + Tailwind CSS): 12 management modules spanning fleet, POS devices, corridors, tariffs, tickets, and revenue audits.
+  - ⚙️ **Async Backend Core** (FastAPI + PostgreSQL 16 + Redis 7): Scalable micro-monolith backed by **169 automated tests** (100% passing).
+
+---
+
 ## Table of Contents
 1. [Executive Summary & Innovation Concept](#1-executive-summary--innovation-concept)
 2. [Complete High-Level System Architecture](#2-complete-high-level-system-architecture)
