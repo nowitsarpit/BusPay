@@ -209,6 +209,32 @@ class TicketService:
             await self._check_and_apply_expiration(t)
         return tickets
 
+    async def list_all_tickets(
+        self,
+        trip_id: uuid.UUID | None = None,
+        status_filter: TicketStatus | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> Sequence[Ticket]:
+        """List tickets across the system with pagination and optional filters."""
+        query = (
+            select(Ticket)
+            .options(selectinload(Ticket.passengers))
+            .order_by(Ticket.created_at.desc())
+            .offset(offset)
+            .limit(limit)
+        )
+        if trip_id is not None:
+            query = query.where(Ticket.trip_id == trip_id)
+        if status_filter is not None:
+            query = query.where(Ticket.status == status_filter)
+
+        res = await self.session.execute(query)
+        tickets = res.scalars().all()
+        for t in tickets:
+            await self._check_and_apply_expiration(t)
+        return tickets
+
     async def _check_and_apply_expiration(self, ticket: Ticket) -> None:
         """Dynamically mark ticket as EXPIRED if unpaid and past expiration timestamp."""
         if ticket.status in {TicketStatus.CREATED, TicketStatus.PAYMENT_PENDING}:

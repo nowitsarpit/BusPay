@@ -353,3 +353,16 @@ class PaymentService:
         query = select(Payment).where(Payment.ticket_id == ticket_id).order_by(Payment.created_at.desc())
         res = await self.session.execute(query)
         return res.scalar_one_or_none()
+
+    async def list_payments(
+        self,
+        status_filter: PaymentStatus | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> Sequence[Payment]:
+        """List payments with pagination and status filter."""
+        query = select(Payment).order_by(Payment.created_at.desc()).offset(offset).limit(limit)
+        if status_filter is not None:
+            query = query.where(Payment.status == status_filter)
+        res = await self.session.execute(query)
+        return res.scalars().all()

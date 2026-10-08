@@ -58,6 +58,29 @@ async def create_ticket(
 
 
 @router.get(
+    "",
+    response_model=list[TicketResponse],
+    summary="List all operational tickets (Admin only)",
+    dependencies=[Depends(require_roles(UserRole.ADMIN, UserRole.SUPER_ADMIN, UserRole.CONDUCTOR))],
+)
+async def list_all_tickets(
+    session: Annotated[AsyncSession, Depends(get_db_session)],
+    trip_id: uuid.UUID | None = Query(None, description="Filter by operational trip ID"),
+    status_filter: TicketStatus | None = Query(None, alias="status", description="Filter by lifecycle status"),
+    offset: int = Query(0, ge=0),
+    limit: int = Query(50, ge=1, le=100),
+) -> Sequence[TicketResponse]:
+    """List operational tickets with server-side pagination and filters."""
+    service = TicketService(session)
+    return await service.list_all_tickets(
+        trip_id=trip_id,
+        status_filter=status_filter,
+        offset=offset,
+        limit=limit,
+    )
+
+
+@router.get(
     "/my",
     response_model=list[TicketResponse],
     summary="List authenticated passenger's tickets",
