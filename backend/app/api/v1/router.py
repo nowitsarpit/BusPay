@@ -27,6 +27,7 @@ from app.api.v1.endpoints import (
     tickets,
     trips,
     users,
+    research,
 )
 
 router = APIRouter()
@@ -44,6 +45,7 @@ router.include_router(tickets.router)
 router.include_router(payments.router)
 router.include_router(sync.router)
 router.include_router(location.router)
+router.include_router(research.router)
 
 
 
