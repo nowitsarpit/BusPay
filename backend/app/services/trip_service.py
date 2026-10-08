@@ -157,8 +157,10 @@ class TripService:
         query = (
             select(Trip)
             .options(
-                selectinload(Trip.bus),
-                selectinload(Trip.route),
+                selectinload(Trip.bus).selectinload(Bus.qr_code),
+                selectinload(Trip.route)
+                .selectinload(Route.route_stops)
+                .selectinload(RouteStop.stop),
                 selectinload(Trip.conductor),
                 selectinload(Trip.device),
             )

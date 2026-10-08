@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "BusPay Conductor Terminal",
+    "slug": "buspay-conductor",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#090d16"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#090d16"
+      },
+      "permissions": [
+        "CAMERA"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow BusPay Conductor to access the camera to scan passenger tickets."
+        }
+      ]
+    ]
+  }
+}
