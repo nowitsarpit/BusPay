@@ -99,6 +99,21 @@ services:
       retries: 3
       start_period: 15s
 
+  # ---------------------------------------------------------------------------
+  # Admin Portal — React SPA & Reverse Proxy
+  # ---------------------------------------------------------------------------
+  admin-portal:
+    build:
+      context: ../admin-portal
+      dockerfile: Dockerfile
+    container_name: buspay_admin_portal
+    restart: unless-stopped
+    ports:
+      - "${ADMIN_PORT:-3000}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
 volumes:
   postgres_data:
     driver: local
