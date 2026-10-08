@@ -388,28 +388,28 @@ sequenceDiagram
 
 ```mermaid
 flowchart TD
-    GPS[Vehicle Telemetry GPS Ping<br/>Latitude, Longitude, Speed, Timestamp] --> INGEST[API: POST /api/v1/location/bus/{id}/update]
-    INGEST --> BOUNDS{Validate WGS84 Bounds<br/>-90 <= Lat <= 90<br/>-180 <= Lng <= 180}
-    BOUNDS -- Invalid --> ERR422[Reject HTTP 422]
-    BOUNDS -- Valid --> SPEED{Validate Speed<br/>0 <= speed <= 150 km/h}
-    SPEED -- Anomaly --> CLAMP[Clamp / Flag Telemetry Quality]
-    SPEED -- Normal --> HAVERSINE[Haversine Geodesic Computation<br/>d = 2R * arcsin...]
+    GPS["Vehicle Telemetry GPS Ping<br/>Latitude, Longitude, Speed, Timestamp"] --> INGEST["API: POST /api/v1/location/bus/:id/update"]
+    INGEST --> BOUNDS{"Validate WGS84 Bounds<br/>-90 to +90 Lat, -180 to +180 Lng"}
+    BOUNDS -- "Invalid Coordinates" --> ERR422["Reject HTTP 422 Unprocessable"]
+    BOUNDS -- "Valid Coordinates" --> SPEED{"Validate Speed Range<br/>0 to 150 km/h"}
+    SPEED -- "Anomaly Detected" --> CLAMP["Clamp / Flag Telemetry Quality"]
+    SPEED -- "Normal Speed" --> HAVERSINE["Haversine Geodesic Computation<br/>d = 2R * arcsin(sqrt(...))"]
     
-    HAVERSINE --> STOPS[(Corridor Ordered Stops)]
-    STOPS --> DIST[Calculate Distance to Each Route Waypoint]
-    DIST --> NEAREST[Identify Nearest Stop ID & Radial Offset (m)]
+    HAVERSINE --> STOPS[("Corridor Ordered Stops")]
+    STOPS --> DIST["Calculate Distance to Each Route Waypoint"]
+    DIST --> NEAREST["Identify Nearest Stop ID & Radial Offset (m)"]
     
-    NEAREST --> CONFIDENCE{Proximity Check<br/>Distance to Stop}
-    CONFIDENCE -- "<= 50 meters" --> HIGH[Confidence: HIGH - Vehicle at Bus Stop]
-    CONFIDENCE -- "50m to 300m" --> MED[Confidence: MEDIUM - Vehicle in Approach Zone]
-    CONFIDENCE -- "> 300 meters" --> LOW[Confidence: LOW - Inter-stop Transit Corridor]
+    NEAREST --> CONFIDENCE{"Proximity Check<br/>Distance to Nearest Stop"}
+    CONFIDENCE -- "Within 50 meters" --> HIGH["Confidence: HIGH - Vehicle at Bus Stop"]
+    CONFIDENCE -- "50m to 300m" --> MED["Confidence: MEDIUM - Vehicle in Approach Zone"]
+    CONFIDENCE -- "Beyond 300m" --> LOW["Confidence: LOW - Inter-stop Transit Corridor"]
     
-    HIGH --> RECORD[Update BusLatestLocation & Append Location History]
+    HIGH --> RECORD["Update BusLatestLocation & Append Location History"]
     MED --> RECORD
     LOW --> RECORD
     
-    RECORD --> REDIS[(Cache Live Telemetry in Redis 7)]
-    RECORD --> STREAM[Live Admin Fleet Tracking Portal]
+    RECORD --> REDIS[("Cache Live Telemetry in Redis 7")]
+    RECORD --> STREAM["Stream to Admin Fleet Tracking Portal"]
 ```
 
 ---
